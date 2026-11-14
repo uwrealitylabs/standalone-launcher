@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://bx5my3gah4snb"]
+[gd_scene load_steps=22 format=3 uid="uid://bx5my3gah4snb"]
 
 [ext_resource type="Script" uid="uid://bqlkgtmwn4qfr" path="res://project/main/root.gd" id="1_jbgo8"]
 [ext_resource type="PackedScene" uid="uid://d1cjyqd3nylps" path="res://project/xr/xr_player.tscn" id="2_ticcp"]
@@ -9,19 +9,12 @@
 [ext_resource type="PackedScene" uid="uid://c6s5me84muhcj" path="res://project/windowing/window_manager.tscn" id="8_41lny"]
 [ext_resource type="PackedScene" uid="uid://mqg1bth77obk" path="res://project/compositor/compositor_screen.tscn" id="9_cmpsc"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_l8v81"]
-sky_top_color = Color(0.7164733, 0.6269366, 0.43380052, 1)
-sky_horizon_color = Color(0.94093066, 0.5708659, 0.65777236, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_vyht1"]
-sky_material = SubResource("ProceduralSkyMaterial_l8v81")
-
 [sub_resource type="Environment" id="Environment_bf3um"]
-background_mode = 2
-sky = SubResource("Sky_vyht1")
+background_mode = 1
+background_color = Color(0.36, 0.39, 0.44, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.6, 0.62, 1)
 tonemap_mode = 2
-glow_enabled = true
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5l8kh"]
 animation = &"Grip"
