@@ -7,24 +7,25 @@ tests.
 
 ## godot-xr-tools
 
-**Upstream baseline:** our commit `571a45f` imported the addon at Godot XR Tools
-release **4.5.0** (that release's own commit in the upstream repo is `90495f1`).
-That import commit matches the official 4.5.0 release for all 470 authored
-source, scene, resource, doc, and binary-asset files (release ZIP verified
-against GitHub's published SHA-256). The only non-authored difference is
-locally regenerated Godot import metadata in 42 of 46 `.import` files — expected
-churn, not a patch.
+**Upstream baseline:** Godot XR Tools release **4.5.2** (upstream commit
+`6366586`). We imported 4.5.0 in `571a45f`, then applied upstream's own
+4.5.0 → 4.5.2 changes on top of our patches. Every file not listed below matches
+the release, apart from `.import` files, which Godot regenerates locally.
 
-Do **not** use a later commit (e.g. `1b263db`) as the baseline: several already
-carry local edits. Ignore `plugin.cfg` for versioning — it reads `4.4.1-dev`,
-but that string ships inside the official 4.5.0 package and there is no upstream
-`4.4.1` tag; this is 4.5.0.
-
-Authoritative current divergence at any time (authored files only):
+To list our current patches, compare against a separate clone of the release:
 
 ```sh
-git diff 571a45f -- addons/godot-xr-tools/ ':(exclude)addons/godot-xr-tools/**/*.import'
+git clone --depth 1 --branch 4.5.2 \
+    https://github.com/GodotVR/godot-xr-tools.git /tmp/godot-xr-tools
+diff -ru -x '*.import' /tmp/godot-xr-tools/addons/godot-xr-tools addons/godot-xr-tools
 ```
+
+`LICENSE`, `CONTRIBUTORS.md` and `VERSIONS.md` show up as ours only because
+upstream keeps them at its repository root; they are not patches.
+
+To update, apply upstream's diff between the two release tags with
+`git apply --3way`, which keeps our patches and reports any conflict. Then copy
+those three root files across and update this baseline.
 
 ### `xr_tools.gd` — tracker type in the two hand-offset helpers
 
