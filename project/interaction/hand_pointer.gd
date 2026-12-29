@@ -93,6 +93,8 @@ func _process(delta: float):
 
 	_debounce_timer = max(0.0, _debounce_timer - delta)
 
+	_drop_freed_targets()
+
 	# get pinch/trigger value from the XR controller
 	var pinch_value: float = 0.0
 	var controller = _get_controller()
@@ -107,6 +109,16 @@ func _process(delta: float):
 
 	# update visuals
 	_update_visuals()
+
+
+## Forgets targets freed since the last frame, such as a window that was closed.
+func _drop_freed_targets() -> void:
+	# A freed object is falsy but not null, so truthiness checks skip it without
+	# clearing it, and passing it to a typed parameter is an error.
+	if not is_instance_valid(_current_target):
+		_current_target = null
+	if not is_instance_valid(_locked_target):
+		_locked_target = null
 
 
 func _process_hit_test():
